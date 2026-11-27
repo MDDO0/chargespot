@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#007C91" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ChargeSpot — تطبيق السائق</title>
+  <link rel="manifest" href="/driver/manifest.json" />
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <link rel="stylesheet" href="/driver/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Desktop presentation wrapper (disappears seamlessly on real phones) -->
+  <div class="device-stage">
+    <div class="desktop-helper-bar">
+      <span>📱 <strong>ChargeSpot</strong> — معاينة تطبيق الجوال للسائقين (PWA)</span>
+      <a href="/admin/" target="_blank" class="btn btn-soft btn-sm">🖥️ فتح لوحة تحكم الإدارة</a>
+    </div>
+
+    <div class="phone-shell">
+      <!-- Auth Gate: Login & Register (US-01, US-02) -->
+      <div id="driver-auth-view" class="auth-screen">
+        <div class="auth-hero">
+          <div class="auth-logo">⚡</div>
+          <h1>ChargeSpot</h1>
+          <p>اشحن سيارتك الكهربائية بذكاء — ابحث، احجز، واشحن بثقة</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button id="auth-tab-login" class="active">تسجيل الدخول</button>
+            <button id="auth-tab-register">حساب جديد</button>
+          </div>
+
+          <form id="driver-login-form">
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input id="login-email" type="email" class="form-control ltr-num" value="driver@chargespot.sa" required />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور</label>
+              <input id="login-password" type="password" class="form-control ltr-num" value="Driver@123" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">دخول السائق</button>
+            <p class="auth-hint">حساب تجريبي جاهز: <span class="ltr-num">driver@chargespot.sa / Driver@123</span></p>
+          </form>
+
+          <form id="driver-register-form" class="hidden">
+            <div class="form-group">
+              <label>الاسم الكامل</label>
+              <input id="reg-name" type="text" class="form-control" placeholder="مثال: خالد العتيبي" required />
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input id="reg-email" type="email" class="form-control ltr-num" placeholder="name@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>رقم الجوال (اختياري)</label>
+              <input id="reg-phone" type="tel" class="form-control ltr-num" placeholder="05XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور (6 أحرف فأكثر)</label>
+              <input id="reg-password" type="password" class="form-control ltr-num" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب والبدء</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Main Authenticated Mobile App -->
+      <div id="driver-main-app" class="mobile-app hidden">
+        <div id="screen-content" class="screen-content"></div>
+
+        <!-- Floating Quick Services Pill (triggers SASCO-style 3-option Bottom Sheet) -->
+        <button id="quick-services-fab" class="quick-fab" title="خدمات سريعة">⚡</button>
+
+        <!-- 5-Tab Bottom Navigation Bar (SASCO layout adapted to ChargeSpot) -->
+        <nav class="bottom-nav" id="driver-bottom-nav">
+          <button class="bnav-item active" data-screen="home">
+            <span class="bnav-icon">🏠</span>
+            <span>الرئيسية</span>
+          </button>
+          <button class="bnav-item" data-screen="stations">
+            <span class="bnav-icon">📍</span>
+            <span>المحطات</span>
+          </button>
+          <button class="bnav-item bnav-center" data-screen="checkin">
+            <span class="bnav-qr-box">⚡</span>
+            <span>بدء الشحن</span>
+          </button>
+          <button class="bnav-item" data-screen="bookings">
+            <span class="bnav-icon">🧾</span>
+            <span>حجوزاتي</span>
+          </button>
+          <button class="bnav-item" data-screen="more">
+            <span class="bnav-icon">☰</span>
+            <span>المزيد</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- SASCO-Style Slide-Up Bottom Sheet -->
+      <div id="sheet-backdrop" class="sheet-backdrop hidden">
+        <div class="bottom-sheet">
+          <div class="sheet-handle"></div>
+          <div class="sheet-header">
+            <h3 id="sheet-title">اختر خدمة</h3>
+            <button id="sheet-close-btn" class="sheet-close">✕</button>
+          </div>
+          <div id="sheet-body" class="sheet-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared/api-client.js"></script>
+  <script src="/driver/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ChargeSpot — شحن السيارات الكهربائية",
+  "short_name": "ChargeSpot",
+  "description": "تطبيق السائقين للبحث عن محطات شحن السيارات الكهربائية وحجز الشواحن وإدارة جلسات الشحن والدفع",
+  "start_url": "/driver/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F4F7F9",
+  "theme_color": "#007C91",
+  "orientation": "portrait"
+}

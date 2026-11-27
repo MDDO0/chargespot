@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: chargespot
+    runtime: python
+    buildCommand: ""
+    startCommand: python3 run.py
+    envVars:
+      - key: CHARGESPOT_HOST
+        value: 0.0.0.0
